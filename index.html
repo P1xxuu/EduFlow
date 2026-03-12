@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduFlow Desktop - Okul Yönetimi ve Otomatik Program Sistemi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #020817 0%, #061326 55%, #091a2d 100%);
+      color: #fff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 42px 0 70px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(168,85,247,.14), transparent 28%);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .logo-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      box-shadow: 0 14px 35px rgba(37,99,235,.34);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: .25s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(37,99,235,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #fff;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.1); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 34px;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #dbeafe;
+      font-size: 14px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.04;
+      margin-bottom: 18px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #dbeafe;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+    .hero-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .hero-list .item {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #dbeafe;
+    }
+    .hero-shot {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+    }
+    .hero-shot img {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .caption {
+      padding: 14px 8px 4px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    section { padding: 86px 0; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      margin-bottom: 10px;
+    }
+    .section-title p {
+      color: #cbd5e1;
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 17px;
+    }
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.16);
+    }
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(37,99,235,.22));
+      border: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 16px;
+      font-size: 26px;
+    }
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #d1d5db;
+      font-size: 15px;
+    }
+    .deep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .deep-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .deep-card h3 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .deep-card p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .deep-card ul {
+      padding-left: 18px;
+      color: #e5eefc;
+    }
+    .deep-card li { margin-bottom: 10px; }
+    .showcase {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .panel {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 28px;
+      padding: 24px;
+    }
+    .panel h3 {
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+    .panel p {
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
+    .panel .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #dbeafe;
+      font-size: 14px;
+    }
+    .download-box {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(56,189,248,.14), rgba(37,99,235,.12), rgba(168,85,247,.14));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 30px;
+      padding: 48px 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.24);
+    }
+    .download-box h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      margin-bottom: 12px;
+    }
+    .download-box p {
+      color: #dbeafe;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      font-size: 17px;
+    }
+    .small-note {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .footer {
+      padding: 30px 0 46px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    @media (max-width: 980px) {
+      .hero-grid, .cards-4, .deep-grid, .showcase { grid-template-columns: 1fr; }
+      .hero-list { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="topbar">
+        <div class="logo">
+          <div class="logo-mark">📘</div>
+          <div>EduFlow</div>
+        </div>
+        <div class="top-actions">
+          <a class="btn btn-secondary" href="#amac">Amaçlar</a>
+          <a class="btn btn-secondary" href="#detay">Detaylar</a>
+          <a class="btn btn-primary" href="EduFlow.exe" download>İndir</a>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Okul yönetimi için gelişmiş masaüstü çözüm</div>
+          <h1>Ders programı, nöbetçi atama, rapor ve sınav yönetimini tek panelde toplayın</h1>
+          <p>
+            EduFlow; okul yöneticileri, idareciler ve öğretmen planlaması yapan ekipler için geliştirilen kapsamlı bir masaüstü sistemidir.
+            Sistem özellikle öğrenci odaklı bir portal değil; yönetim ve planlama odaklı profesyonel bir kontrol merkezidir.
+            Amaç, zaman kaybettiren manuel işlemleri azaltmak ve okul içi organizasyonu daha hızlı, daha düzenli ve daha hatasız hale getirmektir.
+          </p>
+          <div class="hero-list">
+            <div class="item">⚙️ Otomatik ders programı oluşturma</div>
+            <div class="item">👨‍🏫 Boş derslere nöbetçi / vekil hoca atama</div>
+            <div class="item">📄 Öğretmen rapor ve durum takibi</div>
+            <div class="item">🦋 Sınavlar için kelebek sistemi yönetimi</div>
+          </div>
+          <div class="top-actions">
+            <a class="btn btn-primary" href="EduFlow.exe" download>Windows için İndir</a>
+            <a class="btn btn-secondary" href="#ozellikler">Özellikleri Gör</a>
+          </div>
+        </div>
+
+        <div class="hero-shot">
+          <img src="8d18134c-9dc9-4615-af69-98a18bf57bb9.png" alt="EduFlow yönetim paneli ekran görüntüsü" />
+          <div class="caption">Gerçek arayüz görüntüsü: ana sayfa, hızlı erişim modülleri, duyurular ve yönetim menüleri.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="amac">
+    <div class="container">
+      <div class="section-title">
+        <h2>EduFlow’un temel amacı</h2>
+        <p>Bu sistemin odağı öğrenci ekranı sunmak değil; okulun operasyonel yükünü azaltmak, öğretmen ve ders planlamasını merkezileştirmek ve yönetsel kararları daha kolay hale getirmektir.</p>
+      </div>
+      <div class="cards-4">
+        <div class="card">
+          <div class="card-icon">🗓️</div>
+          <h3>Otomatik Ders Programı</h3>
+          <p>Derslik, öğretmen, saat ve sınıf dengesini gözeterek program oluşturma sürecini hızlandırır. Manuel tablo düzenleme ihtiyacını ciddi ölçüde azaltır.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔁</div>
+          <h3>Boş Derse Hoca Atama</h3>
+          <p>Raporlu ya da uygun olmayan öğretmenlerin yerine nöbetçi veya vekil hoca atama sürecini daha pratik hale getirir ve boş geçen ders riskini düşürür.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Öğretmen Raporları</h3>
+          <p>Öğretmenlerin aktif durumu, rapor bilgileri ve planlamayı etkileyen değişiklikler tek noktadan takip edilir.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🦋</div>
+          <h3>Kelebek Sınav Sistemi</h3>
+          <p>Sınav salon düzeni ve dağılım mantığını daha kontrollü şekilde yönetmeye yardımcı olur. Özellikle sınav organizasyonunu düzenli hale getirir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ozellikler">
+    <div class="container">
+      <div class="section-title">
+        <h2>Neleri kolaylaştırır?</h2>
+        <p>EduFlow, okul yönetiminin günlük iş akışında en çok vakit alan alanlara odaklanır. Bu sayede hem operasyonel hız artar hem de planlama süreçleri daha kontrollü ilerler.</p>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card">
+          <h3>Programlama yükünü azaltır</h3>
+          <p>Haftalık ders planı hazırlamak çoğu zaman derslik, öğretmen uygunluğu, çakışmalar ve saat dengesini aynı anda düşünmeyi gerektirir. EduFlow bu süreci tek merkezde toplar.</p>
+          <ul>
+            <li>Ders ve öğretmen dağılımını düzenli görmeye yardımcı olur.</li>
+            <li>Program değişikliklerinde daha hızlı müdahale imkanı sunar.</li>
+            <li>Yönetimin tek ekrandan genel tabloyu izlemesini sağlar.</li>
+          </ul>
+        </div>
+        <div class="deep-card">
+          <h3>Beklenmedik durumları yönetir</h3>
+          <p>Öğretmen raporları veya ani değişiklikler okul düzenini etkileyebilir. Bu sistem, boş derslerin kontrolünü ve vekil atama akışını daha sistemli hale getirir.</p>
+          <ul>
+            <li>Raporlu öğretmenler için telafi planlamasına yardımcı olur.</li>
+            <li>Boş derslerin görünürlüğünü artırır.</li>
+            <li>Nöbetçi / vekil öğretmen atamasını daha kontrollü yürütür.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detay">
+    <div class="container">
+      <div class="showcase">
+        <div class="panel">
+          <h3>Ekran üzerinde görülen yönetim modülleri</h3>
+          <p>Paylaştığın görselde sistemin sadece tek bir iş yapmadığı açıkça görülüyor. Ana sayfa üzerinden dersler, sınıflar, derslikler, öğretmenler, otomatik program, raporlu hoca, vekil atama, ek ders, yedekleme, sınav oturma ve okul bilgileri gibi birçok modüle hızlı erişim sağlanıyor.</p>
+          <p>Bu yapı, sistemi klasik bir “site” olmaktan çıkarıp gerçek bir okul yönetim paneline dönüştürüyor. Özellikle idare için tek merkezden kontrol fikrini güçlendiriyor.</p>
+          <div class="pill-list">
+            <span class="pill">Dersler</span>
+            <span class="pill">Sınıflar</span>
+            <span class="pill">Derslikler</span>
+            <span class="pill">Öğretmenler</span>
+            <span class="pill">Otomatik Program</span>
+            <span class="pill">Raporlu Hoca</span>
+            <span class="pill">Vekil Atama</span>
+            <span class="pill">Sınav Oturma</span>
+          </div>
+        </div>
+        <div class="hero-shot">
+          <img src="8d18134c-9dc9-4615-af69-98a18bf57bb9.png" alt="EduFlow uygulama ekranı detay görüntüsü" />
+          <div class="caption">Koyu temalı yönetim paneli; hızlı erişim kutuları, istatistik alanları ve duyuru bölümü ile merkezi kullanım sunar.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="download-box">
+        <h2>EduFlow’u şimdi yayınla ve indirilebilir hale getir</h2>
+        <p>
+          Tanıtım sayfasını hostinge yükleyip aynı klasöre <strong>EduFlow.exe</strong> dosyasını eklediğinde, ziyaretçiler masaüstü uygulamayı doğrudan indirebilir.
+          Böylece web sitesin sadece bilgi veren bir sayfa olmaz; aynı zamanda uygulamanın resmi indirme noktası haline gelir.
+        </p>
+        <div class="top-actions" style="justify-content:center; margin-top: 18px;">
+          <a class="btn btn-primary" href="EduFlow.exe" download>EduFlow.exe İndir</a>
+          <a class="btn btn-secondary" href="#amac">Sistemi İncele</a>
+        </div>
+        <div class="small-note">Not: HTML dosyası ile exe dosyası aynı klasörde olursa indirme bağlantısı sorunsuz çalışır.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 EduFlow • Okul yönetimi, otomatik ders programı ve sınav planlama sistemi
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="http://wa.me/447746533792" target="_blank" class="whatsapp-float">💬</a>
+
+  <style>
+  .whatsapp-float{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.35);
+    z-index:9999;
+    transition:.2s;
+  }
+
+  .whatsapp-float:hover{
+    transform:scale(1.08);
+    box-shadow:0 12px 30px rgba(0,0,0,0.45);
+  }
+  </style>
+</body>
+</html>
